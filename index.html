@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise for Akshada 💖</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff0f5, #e6e6fa, #ffb7c5);
+            color: #5c3a41;
+            text-align: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- ROMANTIC BACKGROUND WATERMARK --- */
+        .bg-watermark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            opacity: 0.08;
+            font-size: 2.5rem;
+            font-weight: bold;
+            font-family: 'Arial', sans-serif;
+            color: #b76e79;
+            white-space: nowrap;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            animation: scrollText 25s linear infinite;
+        }
+
+        .marquee-text-reverse {
+            display: inline-block;
+            animation: scrollTextReverse 25s linear infinite;
+        }
+
+        @keyframes scrollText {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes scrollTextReverse {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        /* --- STABLE SURPRISE CARD --- */
+        .welcome-card {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            margin: auto;
+            padding: 50px 20px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(183, 110, 121, 0.2);
+            display: block;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .welcome-card:active {
+            transform: scale(0.98);
+        }
+
+        .heart-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            20%, 60% { transform: scale(1.12); }
+            40% { transform: scale(1); }
+        }
+
+        .tap-instruction {
+            color: #b76e79;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- SURPRISE CONTENT --- */
+        #main-content {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .particle {
+            position: fixed;
+            bottom: -10%;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- HEADER & FOOTER BACKGROUND DECORATIONS --- */
+        .header-wrap {
+            position: relative;
+            padding: 40px 20px 20px 20px;
+            margin-bottom: 10px;
+        }
+
+        .bg-decor-heart {
+            position: absolute;
+            font-size: 45px;
+            opacity: 0.15;
+            z-index: -1;
+            animation: softFloat 4s ease-in-out infinite;
+        }
+
+        .h-heart-1 { top: 15px; left: 15px; transform: rotate(-15deg); }
+        .h-heart-2 { bottom: 5px; right: 20px; transform: rotate(20deg); animation-delay: 1s; }
+        .f-heart-1 { bottom: 80px; left: 30px; transform: rotate(-25deg); }
+        .f-heart-2 { bottom: 40px; right: 40px; transform: rotate(15deg); animation-delay: 1.5s; }
+
+        @keyframes softFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            color: #b76e79;
+            margin-bottom: 10px;
+        }
+
+        .letter-p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin: 25px 0;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 15px;
+            border-left: 4px solid #b76e79;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .polaroid-gallery {
+            display: flex;
+            justify-content: center;
+            margin: 25px 0;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 12px 12px 25px 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            object-fit: cover;
+        }
+
+        .caption {
+            margin-top: 12px;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #555;
+        }
+
+        .main-btn {
+            background: #b76e79;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(183, 110, 121, 0.3);
+            width: 90%;
+        }
+
+        .hidden-memories {
+            display: none;
+        }
+
+        .footer-decor {
+            display: block;
+            position: relative;
+            height: 150px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-watermark">
+        <div class="marquee-text">HAPPY BIRTHDAY AKSHADA ❤️ HAPPY BIRTHDAY AKSHADA ❤️ HAPPY BIRTHDAY AKSHADA ❤️</div>
+        <div class="marquee-text-reverse">AKSHADA ❤️ MY LOVE ❤️ AKSHADA ❤️ MY LOVE ❤️ AKSHADA ❤️ MY LOVE ❤️</div>
+        <div class="marquee-text">HAPPY BIRTHDAY AKSHADA ❤️ HAPPY BIRTHDAY AKSHADA ❤️ HAPPY BIRTHDAY AKSHADA ❤️</div>
+    </div>
+
+    <audio id="bgMusic" loop src="Song.mp3" preload="auto"></audio>
+
+    <div id="welcomeBox" class="welcome-card" onclick="revealSurprise()">
+        <span class="heart-icon">❤️</span>
+        <p class="tap-instruction">Tap to Open Your Surprise ✨</p>
+    </div>
+
+    <div id="main-content">
+        
+        <div id="particles-container"></div>
+
+        <div class="header-wrap">
+            <span class="bg-decor-heart h-heart-1">❤️</span>
+            <span class="bg-decor-heart h-heart-2">💖</span>
+            <h1>Happy Birthday, Akshada! 🌸</h1>
+            <p style="font-style: italic; color: #b76e79; font-size: 1.1rem;">From Harish with all my heart</p>
+        </div>
+
+        <div class="letter-p">
+            <strong>My Dearest Akshada, ❤️</strong><br><br>
+            Happy Birthday to the most precious person in my life.<br><br>
+            Today isn't just your birthday—it's the day the world was blessed with someone truly amazing. I'm so grateful that this beautiful person became such an important part of my life. Every year on your birthday, I thank God for bringing you into this world and for giving me the chance to love you.
+        </div>
+
+        <div class="polaroid-gallery">
+            <div class="polaroid">
+                <img src="photo1.jpg" alt="Memory 1" id="img1" onerror="tryNextFormat(this, 'photo1', ['jpeg','png','JPG','JPEG'])">
+                <div class="caption">The day my world found its light ✨</div>
+            </div>
+        </div>
+
+        <div class="letter-p">
+            Before you came into my life, everything felt ordinary. Now my world became brighter and happier. You gave me countless reasons to smile and showed me what true love really feels like. Every moment with you has become one of my favorite memories.<br><br>
+            Your smile is the most beautiful thing I've ever seen. Your laugh is my favorite sound, and your happiness means more to me than anything else. Even on my hardest days, just talking to you makes everything feel better. You are not only my love, but also my best friend, and the person who makes my heart feel at home.
+        </div>
+
+        <div class="polaroid-gallery">
+            <div class="polaroid" style="transform: rotate(2deg);">
+                <img src="photo2.jpg" alt="Memory 2" id="img2" onerror="tryNextFormat(this, 'photo2', ['jpeg','png','JPG','JPEG'])">
+                <div class="caption">My favorite view, always 💖</div>
+            </div>
+        </div>
+
+        <div class="letter-p">
+            Thank you for being patient with me. Every conversation, every laugh, every little moment we've shared is a memory I will always treasure.<br><br>
+            On your special day, I pray that all your dreams come true. May you always stay healthy, happy, successful, and surrounded by love. You deserve every beautiful thing this life has to offer because you have one of the kindest hearts I've ever known.
+        </div>
+
+        <button class="main-btn" id="giftBtn" onclick="revealGift()">🎁 Click to Unlock Your Gift, Akshada</button>
+
+        <div class="hidden-memories" id="secretSection">
+            
+            <div class="polaroid-gallery" style="margin-top: 30px;">
+                <div class="polaroid">
+                    <img src="photo3.jpg" alt="Memory 3" id="img3" onerror="tryNextFormat(this, 'photo3', ['jpeg','png','JPG','JPEG','png'])">
+                    <div class="caption">Forever holding your hand 🌹</div>
+                </div>
+            </div>
+            
+            <div class="letter-p" style="background: white; border-left: 4px solid #ffb7c5;">
+                I promise that no matter what life brings, I'll always stand beside you. I'll celebrate your happiest moments, support you through difficult times, and always do my best to make you smile. My love for you grows stronger with every passing day.<br><br>
+                Distance, time, or challenges can never change what I feel for you. My heart will always choose you, because you are my peace, my happiness, and my forever.<br><br>
+                So today, enjoy every moment of your birthday. Smile a little more, laugh a little louder, and remember that there is someone who loves you more than words can ever express.<br><br>
+                Happy Birthday, my beautiful girl. ❤️<br><br>
+                May this year bring you endless happiness, unforgettable memories, and every success you've ever dreamed of. Thank you for making my life more beautiful just by being in it.<br><br>
+                <strong>Happy Birthday, My Love. ❤️🎂✨</strong><br><br>
+                <span style="color: #b76e79;">Forever Yours,<br>Harish ❤️</span>
+            </div>
+
+            <div class="footer-decor">
+                <span class="bg-decor-heart f-heart-1">💖</span>
+                <span class="bg-decor-heart f-heart-2">❤️</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Automatic image extension helper to prevent loading glitches on phones
+        function tryNextFormat(imgElement, baseName, formats) {
+            if (!imgElement.dataset.currentIndex) {
+                imgElement.dataset.currentIndex = "0";
+            }
+            var idx = parseInt(imgElement.dataset.currentIndex);
+            if (idx < formats.length) {
+                var nextExt = formats[idx];
+                imgElement.dataset.currentIndex = (idx + 1).toString();
+                imgElement.src = baseName + "." + nextExt;
+            } else {
+                // If everything fails, show a cute placeholder pattern instead of a wolf
+                imgElement.onerror = null;
+                imgElement.src = "https://picsum.photos/300/300?random=" + baseName.replace("photo", "");
+            }
+        }
+
+        function revealSurprise() {
+            var welcomeBox = document.getElementById('welcomeBox');
+            var mainContent = document.getElementById('main-content');
+            var music = document.getElementById('bgMusic');
+            
+            if (welcomeBox && mainContent) {
+                welcomeBox.style.display = 'none';
+                mainContent.style.display = 'block';
+                document.body.style.justifyContent = 'flex-start';
+                
+                if (music) {
+                    music.play().catch(function(e) {
+                        console.log("Device browser blocked immediate autoplay audio.");
+                    });
+                }
+            }
+        }
+
+        function revealGift() {
+            var section = document.getElementById('secretSection');
+            var btn = document.getElementById('giftBtn');
+            if (section) {
+                section.style.display = 'block';
+                if (btn) btn.style.display = 'none';
+                window.scrollTo({ top: section.offsetTop - 20, behavior: 'smooth' });
+            }
+        }
+
+        // Ambient floating particles
+        var container = document.getElementById('particles-container');
+        var types = ['❤️', '💖', '🌹', '✨', '🌸'];
+        setInterval(function() {
+            if (!container || window.getComputedStyle(document.getElementById('main-content')).display === 'none') return;
+            var p = document.createElement('div');
+            p.className = 'particle';
+            p.innerText = types[Math.floor(Math.random() * types.length)];
+            p.style.left = (Math.random() * 100) + 'vw';
+            p.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            p.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            container.appendChild(p);
+            setTimeout(function() { p.remove(); }, 6000);
+        }, 400);
+    </script>
+</body>
+</html>
